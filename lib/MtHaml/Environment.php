@@ -12,33 +12,30 @@ use MtHaml\Filter\FilterInterface;
 
 class Environment
 {
-    protected $options = array(
+    protected $options = [
         'format' => 'html5',
         'enable_escaper' => true,
         'escape_html' => true,
         'escape_attrs' => true,
         'cdata' => true,
-        'autoclose' => array('meta', 'img', 'link', 'br', 'hr', 'input', 'area', 'param', 'col', 'base'),
+        'autoclose' => ['meta', 'img', 'link', 'br', 'hr', 'input', 'area', 'param', 'col', 'base'],
         'charset' => 'UTF-8',
         'enable_dynamic_attrs' => true,
-    );
+    ];
 
-    protected $filters = array(
-        'css' => 'MtHaml\\Filter\\Css',
-        'cdata' => 'MtHaml\\Filter\\Cdata',
-        'escaped' => 'MtHaml\\Filter\\Escaped',
-        'javascript' => 'MtHaml\\Filter\\Javascript',
-        'php' => 'MtHaml\\Filter\\Php',
-        'plain' => 'MtHaml\\Filter\\Plain',
-        'preserve' => 'MtHaml\\Filter\\Preserve',
-        'twig' => 'MtHaml\\Filter\\Twig',
-    );
+    protected $filters = [
+        'css' => \MtHaml\Filter\Css::class,
+        'cdata' => \MtHaml\Filter\Cdata::class,
+        'escaped' => \MtHaml\Filter\Escaped::class,
+        'javascript' => \MtHaml\Filter\Javascript::class,
+        'php' => \MtHaml\Filter\Php::class,
+        'plain' => \MtHaml\Filter\Plain::class,
+        'preserve' => \MtHaml\Filter\Preserve::class,
+        'twig' => \MtHaml\Filter\Twig::class,
+    ];
 
-    protected $target;
-
-    public function __construct($target, array $options = array(), $filters = array())
+    public function __construct(protected $target, array $options = [], $filters = [])
     {
-        $this->target = $target;
         $this->options = $options + $this->options;
         $this->filters = $filters + $this->filters;
     }
@@ -113,16 +110,11 @@ class Environment
     {
         $target = $this->target;
         if (is_string($target)) {
-            switch ($target) {
-                case 'php':
-                    $target = new Php;
-                    break;
-                case 'twig':
-                    $target = new Twig;
-                    break;
-                default:
-                    throw new Exception(sprintf('Unknown target language: %s', $target));
-            }
+            $target = match ($target) {
+                'php' => new Php,
+                'twig' => new Twig,
+                default => throw new Exception(sprintf('Unknown target language: %s', $target)),
+            };
             $this->target = $target;
         }
 
@@ -131,7 +123,7 @@ class Environment
 
     public function getVisitors()
     {
-        $visitors = array();
+        $visitors = [];
 
         $visitors[] = $this->getAutoclosevisitor();
         $visitors[] = $this->getMidblockVisitor();

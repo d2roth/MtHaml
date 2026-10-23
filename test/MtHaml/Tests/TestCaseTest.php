@@ -8,43 +8,35 @@ class TestCaseTest extends TestCase
 {
     public function testAssertExceptionReturnsIfNothingExceptedAndThrown()
     {
-        $this->assertException(array(), null);
+        $this->assertException([], null);
     }
 
-    /**
-     * @expectedException LogicException
-     */
     public function testAssertExceptionThrowsIfNothingExpectedButThrown()
     {
+        $this->expectException(\LogicException::class);
         $e = new \LogicException;
-        $this->assertException(array(), $e);
+        $this->assertException([], $e);
     }
 
-    /**
-     * @expectedException PHPUnit_Framework_ExpectationFailedException
-     * @expectedExceptionMessage Failed asserting that exception of type "Foo"
-     */
     public function testAssertExceptionFailsIfExpectedButNothingThrown()
     {
-        $this->assertException(array('EXCEPTION' => "Foo\n"), null);
+        $this->expectException('PHPUnit_Framework_ExpectationFailedException');
+        $this->expectExceptionMessageIsOrContains('Failed asserting that exception of type "Foo"');
+        $this->assertException(['EXCEPTION' => "Foo\n"], null);
     }
 
-    /**
-     * @expectedException LogicException
-     */
     public function testAssertExceptionThrowsIfWrongExceptionClass()
     {
+        $this->expectException(\LogicException::class);
         $e = new \LogicException;
-        $this->assertException(array('EXCEPTION' => "Foo\n"), $e);
+        $this->assertException(['EXCEPTION' => "Foo\n"], $e);
     }
 
-    /**
-     * @expectedException PHPUnit_Framework_ExpectationFailedException
-     * @expectedExceptionMessage Failed asserting that 'foo' matches PCRE pattern "~^(bar)$~".
-     */
     public function testAssertExceptionFailsIfMessageDoesNotMatch()
     {
+        $this->expectException('PHPUnit_Framework_ExpectationFailedException');
+        $this->expectExceptionMessageIsOrContains('Failed asserting that \'foo\' matches PCRE pattern "~^(bar)$~".');
         $e = new \Exception('foo');
-        $this->assertException(array('EXCEPTION' => "Exception\nbar"), $e);
+        $this->assertException(['EXCEPTION' => "Exception\nbar"], $e);
     }
 }

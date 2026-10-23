@@ -9,207 +9,203 @@ require_once __DIR__ . '/TestCase.php';
 
 class RuntimeTest extends TestCase
 {
-    /**
-     * @dataProvider getTestRenderAttributesData
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getTestRenderAttributesData')]
     public function testRenderAttributes($expect, $list, $format = 'html5', $charset = 'utf-8')
     {
         $result = Runtime::renderAttributes($list, $format, $charset);
         $this->assertSame($expect, $result);
     }
 
-    public function getTestRenderAttributesData()
+    public static function getTestRenderAttributesData()
     {
-        return array(
-            'simple' => array(
+        return [
+            'simple' => [
                 'foo="bar" bar="baz"',
-                array(
-                    array('foo', 'bar'),
-                    array('bar', 'baz'),
-                ),
-            ),
-            'duplicate attribute' => array(
+                [
+                    ['foo', 'bar'],
+                    ['bar', 'baz'],
+                ],
+            ],
+            'duplicate attribute' => [
                 'bar="baz" foo="qux"',
-                array(
-                    array('foo', 'bar'),
-                    array('bar', 'baz'),
-                    array('foo', 'qux'),
-                ),
-            ),
-            'data attribute' => array(
+                [
+                    ['foo', 'bar'],
+                    ['bar', 'baz'],
+                    ['foo', 'qux'],
+                ],
+            ],
+            'data attribute' => [
                 'foo="bar" data-a="A" data-b="B"',
-                array(
-                    array('foo', 'bar'),
-                    array('data', array('a' => 'A', 'b' => 'B')),
-                ),
-            ),
-            'previous data attribute overridden by specific data- attribute' => array(
+                [
+                    ['foo', 'bar'],
+                    ['data', ['a' => 'A', 'b' => 'B']],
+                ],
+            ],
+            'previous data attribute overridden by specific data- attribute' => [
                 'foo="bar" data-b="B" data-a="A2"',
-                array(
-                    array('foo', 'bar'),
-                    array('data', array('a' => 'A', 'b' => 'B')),
-                    array('data-a', 'A2'),
-                ),
-            ),
-            'previous data- attribute not overridden by data attribute list' => array(
+                [
+                    ['foo', 'bar'],
+                    ['data', ['a' => 'A', 'b' => 'B']],
+                    ['data-a', 'A2'],
+                ],
+            ],
+            'previous data- attribute not overridden by data attribute list' => [
                 'foo="bar" data-a="A2" data-b="B"',
-                array(
-                    array('foo', 'bar'),
-                    array('data-a', 'A2'),
-                    array('data', array('a' => 'A', 'b' => 'B')),
-                ),
-            ),
-            'deeply nested data attribute' => array(
+                [
+                    ['foo', 'bar'],
+                    ['data-a', 'A2'],
+                    ['data', ['a' => 'A', 'b' => 'B']],
+                ],
+            ],
+            'deeply nested data attribute' => [
                 'foo="bar" data-a="A" data-b="B" data-c-d-e-f="F" data-c-g="G"',
-                array(
-                    array('foo', 'bar'),
-                    array('data', array(
+                [
+                    ['foo', 'bar'],
+                    ['data', [
                         'a' => 'A',
                         'b' => 'B',
-                        'c' => array(
-                            'd' => array(
-                                'e' => array(
+                        'c' => [
+                            'd' => [
+                                'e' => [
                                     'f' => 'F',
-                                ),
-                            ),
+                                ],
+                            ],
                             'g' => 'G',
-                        ),
-                    )),
-                ),
-            ),
-            'single id attribute' => array(
+                        ],
+                    ]],
+                ],
+            ],
+            'single id attribute' => [
                 'id="a"',
-                array(
-                    array('id', 'a'),
-                ),
-            ),
-            'multiple id attributes are joined with _' => array(
+                [
+                    ['id', 'a'],
+                ],
+            ],
+            'multiple id attributes are joined with _' => [
                 'id="a_b"',
-                array(
-                    array('id', 'a'),
-                    array('id', 'b'),
-                ),
-            ),
-            'multiple id attributes skip nulls and falses' => array(
+                [
+                    ['id', 'a'],
+                    ['id', 'b'],
+                ],
+            ],
+            'multiple id attributes skip nulls and falses' => [
                 'id="a_b"',
-                array(
-                    array('id', 'a'),
-                    array('id', null),
-                    array('id', false),
-                    array('id', 'b'),
-                ),
-            ),
-            'id attributes recurse' => array(
+                [
+                    ['id', 'a'],
+                    ['id', null],
+                    ['id', false],
+                    ['id', 'b'],
+                ],
+            ],
+            'id attributes recurse' => [
                 'id="a_b_c_d_e_f"',
-                array(
-                    array('id', 'a'),
-                    array('id', array('b', null, 'c')),
-                    array('id', array('d', array('e', 'f'))),
-                ),
-            ),
-            'single class attribute' => array(
+                [
+                    ['id', 'a'],
+                    ['id', ['b', null, 'c']],
+                    ['id', ['d', ['e', 'f']]],
+                ],
+            ],
+            'single class attribute' => [
                 'class="a"',
-                array(
-                    array('class', 'a'),
-                ),
-            ),
-            'multiple class attributes are joined with _' => array(
+                [
+                    ['class', 'a'],
+                ],
+            ],
+            'multiple class attributes are joined with _' => [
                 'class="a b"',
-                array(
-                    array('class', 'a'),
-                    array('class', 'b'),
-                ),
-            ),
-            'multiple class attributes skip nulls and falses' => array(
+                [
+                    ['class', 'a'],
+                    ['class', 'b'],
+                ],
+            ],
+            'multiple class attributes skip nulls and falses' => [
                 'class="a b"',
-                array(
-                    array('class', 'a'),
-                    array('class', null),
-                    array('class', false),
-                    array('class', 'b'),
-                ),
-            ),
-            'class attributes recurse' => array(
+                [
+                    ['class', 'a'],
+                    ['class', null],
+                    ['class', false],
+                    ['class', 'b'],
+                ],
+            ],
+            'class attributes recurse' => [
                 'class="a b c d e f"',
-                array(
-                    array('class', 'a'),
-                    array('class', array('b', null, 'c')),
-                    array('class', array('d', array('e', 'f'))),
-                ),
-            ),
-            'boolean attributes are rendered without value in html5 format' => array(
+                [
+                    ['class', 'a'],
+                    ['class', ['b', null, 'c']],
+                    ['class', ['d', ['e', 'f']]],
+                ],
+            ],
+            'boolean attributes are rendered without value in html5 format' => [
                 'foo',
-                array(
-                    array('foo', true),
-                ),
-            ),
-            'boolean attributes are rendered with value in xhtml format' => array(
+                [
+                    ['foo', true],
+                ],
+            ],
+            'boolean attributes are rendered with value in xhtml format' => [
                 'foo="foo"',
-                array(
-                    array('foo', true),
-                ),
+                [
+                    ['foo', true],
+                ],
                 'xhtml',
-            ),
-            'false and null attributes are not rendered' => array(
+            ],
+            'false and null attributes are not rendered' => [
                 null,
-                array(
-                    array('foo', null),
-                    array('bar', false),
-                ),
-            ),
-            'everything is escaped' => array(
+                [
+                    ['foo', null],
+                    ['bar', false],
+                ],
+            ],
+            'everything is escaped' => [
                 'foo&gt;="bar&gt;" data-foo&gt;="bar&gt;" data-bar&gt;="bar&gt;" id="bar&gt;" class="bar&gt;"',
-                array(
-                    array('foo>', 'bar>'),
-                    array('data', array('foo>' => 'bar>')),
-                    array('data-bar>', 'bar>'),
-                    array('id', array('bar>')),
-                    array('class', array('bar>')),
-                ),
-            ),
-            'attribute list' => array(
+                [
+                    ['foo>', 'bar>'],
+                    ['data', ['foo>' => 'bar>']],
+                    ['data-bar>', 'bar>'],
+                    ['id', ['bar>']],
+                    ['class', ['bar>']],
+                ],
+            ],
+            'attribute list' => [
                 'foo="bar" bar="baz" baz="qux" all="ok"',
-                array(
-                    array('foo', 'bar'),
-                    AttributeList::create(array(
+                [
+                    ['foo', 'bar'],
+                    AttributeList::create([
                         'bar' => 'baz',
                         'baz' => 'qux',
-                    )),
-                    array('all', 'ok'),
-                ),
-            ),
-            'attribute list are properly merged' => array(
+                    ]),
+                    ['all', 'ok'],
+                ],
+            ],
+            'attribute list are properly merged' => [
                 'class="foo bar" id="x_43" all="ok"',
-                array(
-                    array('class', 'foo'),
-                    array('id', 'x'),
-                    AttributeList::create(array(
+                [
+                    ['class', 'foo'],
+                    ['id', 'x'],
+                    AttributeList::create([
                         'class' => 'bar',
                         'id' => '43',
-                    )),
-                    array('all', 'ok'),
-                ),
-            ),
-        );
+                    ]),
+                    ['all', 'ok'],
+                ],
+            ],
+        ];
     }
 
-    /**
-     * @dataProvider getObjectRefClassStringData
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getObjectRefClassStringData')]
     public function testGetObjectRefClassStringData($expect, $class)
     {
         $result = Runtime::getObjectRefClassString(new $class);
         $this->assertSame($expect, $result);
     }
 
-    public function getObjectRefClassStringData()
+    public static function getObjectRefClassStringData()
     {
-        return array(
-            'simple' => array('foo_bar', 'FooBar'),
-            'underscores in name' => array('foo_bar', 'Foo_Bar'),
-            'multiple upper case' => array('foo_bbar', 'FooBBar'),
-            'namespace' => array('baz_qux', 'Foo\Bar\BazQux'),
-        );
+        return [
+            'simple' => ['foo_bar', 'FooBar'],
+            'underscores in name' => ['foo_bar', 'Foo_Bar'],
+            'multiple upper case' => ['foo_bbar', 'FooBBar'],
+            'namespace' => ['baz_qux', \Foo\Bar\BazQux::class],
+        ];
     }
 
     public function testRenderObjectRefClass()
@@ -253,7 +249,7 @@ class RuntimeTest extends TestCase
         $this->assertSame('custom_ref_>id', $result);
     }
 
-    /** @dataProvider getRuntimeTests */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getRuntimeTests')]
     public function testRuntime($file)
     {
         $parts = $this->parseTestFile($file);
@@ -291,7 +287,7 @@ class RuntimeTest extends TestCase
         unlink($file . '.exp');
     }
 
-    public function getRuntimeTests()
+    public static function getRuntimeTests()
     {
         if (false !== $tests = getenv('ENV_TESTS')) {
             $files = explode(' ', $tests);
@@ -299,9 +295,7 @@ class RuntimeTest extends TestCase
             $files = glob(__DIR__ . '/fixtures/runtime/*.test');
         }
 
-        return array_map(function ($file) {
-                return array($file);
-            }, $files);
+        return array_map(fn($file) => [$file], $files);
     }
 }
 

@@ -4,7 +4,7 @@ namespace MtHaml\Tests\Parser;
 
 use MtHaml\Parser\Buffer;
 
-class BufferTest extends \PHPUnit_Framework_TestCase
+class BufferTest extends \PHPUnit\Framework\TestCase
 {
     public function testSimple()
     {
@@ -14,25 +14,25 @@ class BufferTest extends \PHPUnit_Framework_TestCase
         $this->assertSame("  abc", $buffer->getLine());
 
         $this->assertTrue($buffer->match('~z*~A', $match));
-        $this->assertSame(array(
+        $this->assertSame([
             '',
-            'pos' => array(
-                array('lineno' => 1, 'column' => 0),
-            ),
-        ), $match);
+            'pos' => [
+                ['lineno' => 1, 'column' => 0],
+            ],
+        ], $match);
         $this->assertSame("  abc", $buffer->getLine());
 
         $this->assertTrue($buffer->match('~(\s*)(a)~A', $match));
-        $this->assertSame(array(
+        $this->assertSame([
             '  a',
             '  ',
             'a',
-            'pos' => array(
-                array('lineno' => 1, 'column' => 0),
-                array('lineno' => 1, 'column' => 0),
-                array('lineno' => 1, 'column' => 2),
-            ),
-        ), $match);
+            'pos' => [
+                ['lineno' => 1, 'column' => 0],
+                ['lineno' => 1, 'column' => 0],
+                ['lineno' => 1, 'column' => 2],
+            ],
+        ], $match);
         $this->assertSame("bc", $buffer->getLine());
 
         $this->assertTrue($buffer->nextLine());

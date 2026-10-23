@@ -6,12 +6,12 @@ class Autoloader
 {
     public static function register()
     {
-        spl_autoload_register(array(new self, 'autoload'));
+        spl_autoload_register([new self, 'autoload']);
     }
 
     public static function autoload($class)
     {
-        if (strncmp($class, 'MtHaml', 6) !== 0) {
+        if (!str_starts_with($class, 'MtHaml')) {
             return;
         }
 

@@ -6,12 +6,10 @@ use MtHaml\Node\Run;
 
 class Midblock extends NodeVisitorAbstract
 {
-    protected $midblockRegex;
     public $skip;
 
-    public function __construct($midblockRegex)
+    public function __construct(protected $midblockRegex)
     {
-        $this->midblockRegex = $midblockRegex;
         $this->skip = new \SplObjectStorage;
     }
 

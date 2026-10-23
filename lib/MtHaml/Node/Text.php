@@ -6,12 +6,9 @@ use MtHaml\Nodevisitor\NodeVisitorInterface;
 
 class Text extends EscapableAbstract
 {
-    private $content;
-
-    public function __construct(array $position, $content)
+    public function __construct(array $position, private $content)
     {
         parent::__construct($position);
-        $this->content = $content;
     }
 
     public function getContent()

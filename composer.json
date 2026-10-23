@@ -11,11 +11,21 @@
             "email": "arnaud.lb@gmail.com"
         }
     ],
+    "repositories": [
+        {
+            "type" : "vcs",
+            "url" : "https://github.com/Enkora/coffeescript-php.git"
+        },
+        {
+            "type" : "vcs",
+            "url" : "https://github.com/shipcloud/lessphp.git"
+        }
+    ],
     "require": {
-        "php": ">=5.4.0"
+        "php": ">=8.4"
     },
     "require-dev": {
-        "twig/twig": "~1.12|~2.0",
+        "twig/twig": "^3",
         "oyejorge/less.php": "*",
         "leafo/lessphp": "*",
         "leafo/scssphp": "*",
@@ -26,8 +36,9 @@
         "cebe/markdown": "~1",
         "kzykhys/ciconia": "~1",
         "fluxbb/commonmark": "~1@dev",
-        "gregwar/rst": "1.0.0",
-        "phpunit/phpunit": "^5.7"
+        "gregwar/rst": "^1.0",
+        "phpunit/phpunit": "^13.4",
+        "rector/rector": "^2.1"
     },
     "suggest": {
         "twig/twig": "If you want to use Twig templating engine",

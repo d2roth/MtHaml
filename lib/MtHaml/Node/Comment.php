@@ -9,9 +9,6 @@ use MtHaml\NodeVisitor\NodeVisitorInterface;
  */
 class Comment extends NestAbstract
 {
-    protected $rendered;
-    protected $condition;
-
     /**
      * @param array  $position
      * @param bool   $rendered  Whether the comment is rendered in the
@@ -20,11 +17,9 @@ class Comment extends NestAbstract
      *                          will be rendered as an IE conditional
      *                          comment.
      */
-    public function __construct(array $position, $rendered, $condition = null)
+    public function __construct(array $position, protected $rendered, protected $condition = null)
     {
         parent::__construct($position);
-        $this->rendered = $rendered;
-        $this->condition = $condition;
     }
 
     public function isRendered()

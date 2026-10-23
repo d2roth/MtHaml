@@ -5,20 +5,18 @@ namespace MtHaml\Tests;
 use MtHaml\Environment;
 use MtHaml\Support\Twig\Extension;
 
-class HamlSpecTest extends \PHPUnit_Framework_TestCase
+class HamlSpecTest extends \PHPUnit\Framework\TestCase
 {
-    /**
-     * @dataProvider getTestData
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getTestData')]
     public function testSpec($name, $test)
     {
         if (!getenv('HAML_SPEC_TEST_JSON_PATH')) {
             $this->markTestSkipped('HAML_SPEC_TEST_JSON_PATH not set');
         }
 
-        $config = array(
+        $config = [
             'enable_escaper' => false,
-        );
+        ];
 
         if (isset($test['config'])) {
             foreach ($test['config'] as $key => $value) {
@@ -31,7 +29,7 @@ class HamlSpecTest extends \PHPUnit_Framework_TestCase
             }
         }
 
-        $locals = array();
+        $locals = [];
 
         if (isset($test['locals'])) {
             $locals = $test['locals'];
@@ -40,9 +38,9 @@ class HamlSpecTest extends \PHPUnit_Framework_TestCase
         $env = new Environment('twig', $config);
         $str = $env->compileString($test['haml'], "$name.haml");
 
-        $loader = new \Twig_Loader_Array(array(
+        $loader = new \Twig_Loader_Array([
             'test.twig' => $str,
-        ));
+        ]);
         $twig = new \Twig_Environment($loader);
         $twig->addExtension(new Extension);
 
@@ -53,28 +51,28 @@ class HamlSpecTest extends \PHPUnit_Framework_TestCase
         $this->assertSame($expect, rtrim($html));
     }
 
-    public function getTestData()
+    public static function getTestData()
     {
         $inputPath = getenv('HAML_SPEC_TEST_JSON_PATH');
         if (!$inputPath) {
-            return array(array(null, null));
+            return [[null, null]];
         }
 
         $input = json_decode(file_get_contents($inputPath), true);
 
-        return $this->genData($input);
+        return self::genData($input);
     }
 
-    private function genData($input, $prefix = '')
+    private static function genData($input, $prefix = '')
     {
-        $data = array();
+        $data = [];
 
         foreach ($input as $key => $value) {
             if (!isset($value['haml'])) {
-                $data = array_merge($data, $this->genData($value, $prefix.$key.': '));
+                $data = array_merge($data, self::genData($value, $prefix.$key.': '));
             } else {
                 $name = $prefix.$key.': ';
-                $data[$name] = array($name, $value);
+                $data[$name] = [$name, $value];
             }
         }
 

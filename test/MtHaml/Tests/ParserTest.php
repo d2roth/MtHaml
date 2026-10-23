@@ -9,7 +9,7 @@ require_once __DIR__ . '/TestCase.php';
 
 class ParserTest extends TestCase
 {
-    /** @dataProvider getParserFixtures */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getParserFixtures')]
     public function testParser($file)
     {
         $parts = $this->parseTestFile($file);
@@ -32,7 +32,7 @@ class ParserTest extends TestCase
         unlink($file . '.out');
     }
 
-    public function getParserFixtures()
+    public static function getParserFixtures()
     {
         if (false !== $tests = getenv('PARSER_TESTS')) {
             $files = explode(' ', $tests);
@@ -40,8 +40,6 @@ class ParserTest extends TestCase
             $files = glob(__DIR__ . '/fixtures/parser/*.test');
         }
 
-        return array_map(function ($file) {
-            return array($file);
-        }, $files);
+        return array_map(fn($file) => [$file], $files);
     }
 }

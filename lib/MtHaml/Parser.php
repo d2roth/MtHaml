@@ -148,7 +148,7 @@ class Parser
 
     public function isMultiline($string)
     {
-        return ' |' === substr(rtrim($string), -2);
+        return str_ends_with(rtrim($string), ' |');
     }
 
     /**
@@ -249,7 +249,7 @@ class Parser
                         if ('' === $indent) {
                             break;
                         }
-                        if (strpos($next, $indent) !== 0) {
+                        if (!str_starts_with($next, $indent)) {
                             break;
                         }
                     }
@@ -350,7 +350,7 @@ class Parser
 
     protected function parseTagAttributes(Buffer $buf)
     {
-        $attrs = array();
+        $attrs = [];
 
         // short notation for classes and ids
 
@@ -409,7 +409,7 @@ class Parser
 
     protected function parseTagAttributesRuby(Buffer $buf)
     {
-        $attrs = array();
+        $attrs = [];
 
         if ($buf->match('/\{\s*/')) {
             do {
@@ -442,7 +442,7 @@ class Parser
             return new TagAttributeInterpolation($expr->getPosition(), $expr);
         }
 
-        list ($name, $ruby19) = $this->parseTagAttributeNameRuby($buf);
+        [$name, $ruby19] = $this->parseTagAttributeNameRuby($buf);
 
         $buf->skipWs();
 
@@ -459,10 +459,10 @@ class Parser
     {
         try {
             if ($name = $this->parseTagAttributeNameRuby19($buf)) {
-                return array($name, true);
+                return [$name, true];
             }
 
-            return array($this->parseAttrExpression($buf, '=,'), false);
+            return [$this->parseAttrExpression($buf, '=,'), false];
         } catch (SyntaxErrorException $e) {
             // Allow line break after comma
             if ($buf->match('/,\s*$/', $match, false) && $buf->hasNextLine()) {
@@ -502,7 +502,7 @@ class Parser
             return null;
         }
 
-        $attrs = array();
+        $attrs = [];
 
         do {
 
@@ -552,8 +552,8 @@ class Parser
 
     protected function parseTagAttributesObject(Buffer $buf)
     {
-        $nodes = array();
-        $attrs = array();
+        $nodes = [];
+        $attrs = [];
 
         if (!$buf->match('/\[\s*/A', $match)) {
             return $attrs;
@@ -566,7 +566,7 @@ class Parser
                 break;
             }
 
-            list($expr, $pos) = $this->parseExpression($buf, ',\\]');
+            [$expr, $pos] = $this->parseExpression($buf, ',\\]');
             $nodes[] = new Insert($pos, $expr);
 
             if ($buf->match('/\s*\]\s*/A')) {
@@ -577,7 +577,7 @@ class Parser
 
         } while (true);
 
-        list ($object, $prefix) = array_pad($nodes, 2, null);
+        [$object, $prefix] = array_pad($nodes, 2, null);
 
         if (!$object) {
             return $attrs;
@@ -599,7 +599,7 @@ class Parser
     {
         $sub = clone $buf;
 
-        list($expr, $pos) = $this->parseExpression($buf, $delims);
+        [$expr, $pos] = $this->parseExpression($buf, $delims);
 
         // hack to return a parsed string or symbol instead of an expression
         // if the whole expression can be parsed as string or symbol.
@@ -612,7 +612,7 @@ class Parser
 
                     return $string;
                 }
-            } catch (SyntaxErrorException $e) {
+            } catch (SyntaxErrorException) {
             }
         } elseif (preg_match('/:/A', $expr)) {
             try {
@@ -622,7 +622,7 @@ class Parser
 
                     return $sym;
                 }
-            } catch (SyntaxErrorException $e) {
+            } catch (SyntaxErrorException) {
             }
         }
 
@@ -658,7 +658,7 @@ class Parser
             )+)/xA";
 
         if ($buf->match($re, $match)) {
-            return array($match[0], $match['pos'][0]);
+            return [$match[0], $match['pos'][0]];
         }
 
         throw $this->syntaxErrorExpected($buf, 'target language expression');
@@ -807,7 +807,7 @@ class Parser
                 if ('' === $indent) {
                     break;
                 }
-                if (strpos($next, $indent) !== 0) {
+                if (!str_starts_with($next, $indent)) {
                     break;
                 }
             }

@@ -6,13 +6,11 @@ use MtHaml\NodeVisitor\NodeVisitorInterface;
 
 class Filter extends NodeAbstract
 {
-    private $childs = array();
-    private $filter;
+    private $childs = [];
 
-    public function __construct(array $position, $filter)
+    public function __construct(array $position, private $filter)
     {
         parent::__construct($position);
-        $this->filter = $filter;
     }
 
     public function getFilter()

@@ -17,7 +17,7 @@ class Plain extends AbstractFilter
         $this->renderFilter($renderer, $filter);
     }
 
-    public function filter($content, array $context, $options)
+    public function filter($content, array $context, $options): never
     {
         throw new \RuntimeException('Filter is optimizable and does not run in runtime');
     }

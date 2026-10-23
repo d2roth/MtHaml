@@ -3,15 +3,13 @@ namespace MtHaml\Tests\Support\Twig;
 
 use MtHaml\Support\Twig\Loader;
 
-class LoaderTest extends \PHPUnit_Framework_TestCase
+class LoaderTest extends \PHPUnit\Framework\TestCase
 {
     protected $getSourceMethod;
 
     public function testLoadSimpleTwigTemplate()
     {
-        $env = $this->getMockBuilder('MtHaml\Environment')
-            ->disableOriginalConstructor()
-            ->getMock();
+        $env = $this->createMock(\MtHaml\Environment::class);
 
         $env->expects($this->never())
             ->method('compileString');
@@ -28,9 +26,7 @@ class LoaderTest extends \PHPUnit_Framework_TestCase
 
     public function testLoadHamlTemplate()
     {
-        $env = $this->getMockBuilder('MtHaml\Environment')
-            ->disableOriginalConstructor()
-            ->getMock();
+        $env = $this->createMock(\MtHaml\Environment::class);
 
         $env->expects($this->once())
             ->method('compileString')
@@ -49,9 +45,7 @@ class LoaderTest extends \PHPUnit_Framework_TestCase
 
     public function testLoadTwigWithHamlTemplate()
     {
-        $env = $this->getMockBuilder('MtHaml\Environment')
-            ->disableOriginalConstructor()
-            ->getMock();
+        $env = $this->createMock(\MtHaml\Environment::class);
 
         $env->expects($this->once())
             ->method('compileString')
@@ -77,7 +71,7 @@ class LoaderTest extends \PHPUnit_Framework_TestCase
         return $source;
     }
 
-    protected function setUp()
+    protected function setUp(): void
     {
         $loader = $this->createMock('Twig_LoaderInterface');
         $this->getSourceMethod = method_exists($loader, 'getSourceContext') ? 'getSourceContext' : 'getSource';

@@ -2,3 +2,5 @@ composer.lock
 examples/example-php.haml.php
 tags
 vendor/
+.phpunit.result.cache
+/test/MtHaml/Tests/fixtures/**/*.test.*

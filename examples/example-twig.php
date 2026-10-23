@@ -9,13 +9,13 @@
 
 require __DIR__ . "/autoload.php";
 
-$haml = new MtHaml\Environment('twig', array(
+$haml = new MtHaml\Environment('twig', [
     'enable_escaper' => false, // twig does that already
-));
+]);
 
-$arrayLoader = new Twig_Loader_Filesystem(array(
+$arrayLoader = new Twig_Loader_Filesystem([
     __DIR__,
-));
+]);
 
 /*
  * Use a custom loader as a proxy to the actual loader. The custom loader is
@@ -41,10 +41,10 @@ echo "\n\nExecuted Template:\n\n";
 
 if (true) {
     // parsed as haml because of extension
-    $twig->display('example-twig.haml', array());
+    $twig->display('example-twig.haml', []);
 } else {
     // parsed as haml because code starts with {% haml %}
-    $twig->display('example-twig-noext.twig', array());
+    $twig->display('example-twig-noext.twig', []);
 }
 
 /*

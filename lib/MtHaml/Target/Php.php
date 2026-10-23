@@ -7,17 +7,15 @@ use MtHaml\Environment;
 
 class Php extends TargetAbstract
 {
-    public function __construct(array $options = array())
+    public function __construct(array $options = [])
     {
-        parent::__construct($options + array(
+        parent::__construct($options + [
             'midblock_regex' => '~else\b|else\s*if\b|catch\b~A',
-        ));
+        ]);
     }
 
     public function getDefaultRendererFactory()
     {
-        return function (Environment $env, array $options) {
-            return new PhpRenderer($env);
-        };
+        return fn(Environment $env, array $options) => new PhpRenderer($env);
     }
 }

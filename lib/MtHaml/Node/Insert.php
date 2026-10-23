@@ -11,12 +11,9 @@ use MtHaml\NodeVisitor\NodeVisitorInterface;
  */
 class Insert extends EscapableAbstract
 {
-    protected $content;
-
-    public function __construct(array $position, $content)
+    public function __construct(array $position, protected $content)
     {
         parent::__construct($position);
-        $this->content = $content;
     }
 
     public function getContent()

@@ -10,18 +10,15 @@ use MtHaml\Exception;
  */
 class Executor
 {
-    private $environment;
-
-    private $options = array(
+    private $options = [
         // Cache directory to store compiled templates
         'cache' => null,
         // Whether to by-pass cache, useful when debugging
         'debug' => false,
-    );
+    ];
 
-    public function __construct(Environment $environment, array $options)
+    public function __construct(private readonly Environment $environment, array $options)
     {
-        $this->environment = $environment;
         $this->options = $options + $this->options;
 
         if (!$this->options['cache']) {
@@ -138,7 +135,7 @@ PHP;
             }
         }
 
-        if (!is_writeable($dir)) {
+        if (!is_writable($dir)) {
             throw new Exception(sprintf(
                 "Cache directory is not writeable: `%s`"
                 , $dir

@@ -6,7 +6,7 @@ require_once __DIR__ . '/TestCase.php';
 
 class EnvironmentTest extends TestCase
 {
-    /** @dataProvider getEnvironmentTests */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getEnvironmentTests')]
     public function testEnvironment($file)
     {
         $parts = $this->parseTestFile($file);
@@ -23,7 +23,7 @@ class EnvironmentTest extends TestCase
             ob_start();
             require $file . '.skip.php';
             $out = ob_get_clean();
-            if (false !== strpos($out, 'skip')) {
+            if (str_contains($out, 'skip')) {
                 return $this->markTestSkipped();
             }
         }
@@ -57,7 +57,7 @@ class EnvironmentTest extends TestCase
         unlink($file . '.exp');
     }
 
-    public function getEnvironmentTests()
+    public static function getEnvironmentTests()
     {
         if (false !== $tests = getenv('ENV_TESTS')) {
             $files = explode(' ', $tests);
@@ -65,8 +65,6 @@ class EnvironmentTest extends TestCase
             $files = glob(__DIR__ . '/fixtures/environment/*.test');
         }
 
-        return array_map(function ($file) {
-            return array($file);
-        }, array_combine($files, $files));
+        return array_map(fn($file) => [$file], array_combine($files, $files));
     }
 }

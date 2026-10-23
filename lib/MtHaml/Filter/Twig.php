@@ -8,13 +8,10 @@ use MtHaml\NodeVisitor\TwigRenderer;
 
 class Twig extends AbstractFilter
 {
-    private $twig;
-
-    public function __construct(\Twig_Environment $twig = null)
+    public function __construct(private $twig = null)
     {
-        $this->twig = $twig;
-        if (null !== $twig && !function_exists('twig_template_from_string')) {
-            $twig->addExtension(new \Twig_Extension_StringLoader());
+        if (null !== $this->twig && !function_exists('twig_template_from_string')) {
+            $this->twig->addExtension(new \Twig_Extension_StringLoader());
         }
     }
 

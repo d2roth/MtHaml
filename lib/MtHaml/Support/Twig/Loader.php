@@ -95,7 +95,7 @@ class Loader implements \Twig_LoaderInterface, \Twig_ExistsLoaderInterface, \Twi
                 $this->loader->getSource($name);
 
                 return true;
-            } catch (\Twig_Error_Loader $e) {
+            } catch (\Twig_Error_Loader) {
                 return false;
             }
         }

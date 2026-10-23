@@ -14,7 +14,7 @@ class Scss extends AbstractFilter
         if (!is_object($scss) || (!is_a($scss, 'Leafo\ScssPhp\Compiler') && !is_a($scss, 'scssc'))) {
             throw new \InvalidArgumentException(sprintf(
                 'Argument 1 passed to %s::__construct() must be an instance of %s or %s, %s given',
-                __CLASS__, 'Leafo\ScssPhp\Compiler', 'scssc', is_object($scss) ? 'instance of '.get_class($scss) : gettype($scss)
+                self::class, \Leafo\ScssPhp\Compiler::class, 'scssc', is_object($scss) ? 'instance of '.$scss::class : gettype($scss)
             ));
         }
 
@@ -23,7 +23,7 @@ class Scss extends AbstractFilter
 
     public function optimize(Renderer $renderer, Filter $node, $options)
     {
-        $renderer->write($this->filter($this->getContent($node), array(), $options));
+        $renderer->write($this->filter($this->getContent($node), [], $options));
     }
 
     public function filter($content, array $context, $options)

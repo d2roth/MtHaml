@@ -6,14 +6,12 @@ use MtHaml\Node\Text;
 use MtHaml\NodeVisitor\TwigRenderer;
 use MtHaml\Node\InterpolatedString;
 
-class TwigRendererTest extends \PHPUnit_Framework_TestCase
+class TwigRendererTest extends \PHPUnit\Framework\TestCase
 {
-    /** @dataProvider getCurlyPercentAndCurlyCurclyAreEscapedData */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getCurlyPercentAndCurlyCurclyAreEscapedData')]
     public function testCurlyPercentAndCurlyCurclyAreEscaped($expect, $node)
     {
-        $env = $this->getMockBuilder('MtHaml\Environment')
-            ->disableOriginalConstructor()
-            ->getMock();
+        $env = $this->createStub(\MtHaml\Environment::class);
 
         $r = new TwigRenderer($env);
 
@@ -24,45 +22,37 @@ class TwigRendererTest extends \PHPUnit_Framework_TestCase
         $this->assertSame($expect, $output);
     }
 
-    public function getCurlyPercentAndCurlyCurclyAreEscapedData()
+    public static function getCurlyPercentAndCurlyCurclyAreEscapedData()
     {
-        $pos = array(0, 0);
+        $pos = [0, 0];
 
-        return array(
-            'middle' => array(
+        return [
+            'middle' => [
                 'expect' => "foo {{ '{{' }} bar {{ '{%' }} baz",
-                'node' => function () use ($pos) {
-                    return new Text($pos, "foo {{ bar {% baz");
-                },
-            ),
-            'leading in node, not preceeded by {' => array(
+                'node' => fn() => new Text($pos, "foo {{ bar {% baz"),
+            ],
+            'leading in node, not preceeded by {' => [
                 'expect' => "foo % bar { baz",
-                'nodes' => function () use ($pos) {
-                    return new InterpolatedString($pos, array(
-                        new Text($pos, 'foo '),
-                        new Text($pos, '% bar '),
-                        new Text($pos, '{ baz'),
-                    ));
-                },
-            ),
-            'leading in node, preceeded by {' => array(
+                'node' => fn() => new InterpolatedString($pos, [
+                    new Text($pos, 'foo '),
+                    new Text($pos, '% bar '),
+                    new Text($pos, '{ baz'),
+                ]),
+            ],
+            'leading in node, preceeded by {' => [
                 'expect' => "foo {{{ '%' }} bar {{{ '{' }} baz",
-                'nodes' => function () use ($pos) {
-                    return new InterpolatedString($pos, array(
-                        new Text($pos, 'foo {'),
-                        new Text($pos, '% bar {'),
-                        new Text($pos, '{ baz'),
-                    ));
-                },
-            ),
-            'leading in node, globally leading' => array(
+                'node' => fn() => new InterpolatedString($pos, [
+                    new Text($pos, 'foo {'),
+                    new Text($pos, '% bar {'),
+                    new Text($pos, '{ baz'),
+                ]),
+            ],
+            'leading in node, globally leading' => [
                 'expect' => "{{ '%' }} bar",
-                'nodes' => function () use ($pos) {
-                    return new InterpolatedString($pos, array(
-                        new Text($pos, '% bar'),
-                    ));
-                },
-            ),
-        );
+                'node' => fn() => new InterpolatedString($pos, [
+                    new Text($pos, '% bar'),
+                ]),
+            ],
+        ];
     }
 }

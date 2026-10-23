@@ -29,7 +29,7 @@ class Runtime
      */
     public static function renderAttributes($list, $format, $charset)
     {
-        $attributes = array();
+        $attributes = [];
 
         self::mergeAttributes($attributes, $list, $format);
 
@@ -62,15 +62,15 @@ class Runtime
                 $dest[] = $item;
                 continue;
             } elseif ($item instanceof AttributeList) {
-                $pairs = array();
+                $pairs = [];
                 foreach ($item->attributes as $name => $value) {
-                    $pairs[] = array($name, $value);
+                    $pairs[] = [$name, $value];
                 }
                 self::mergeAttributes($dest, $pairs, $format);
                 continue;
             }
 
-            list ($name, $value) = $item;
+            [$name, $value] = $item;
 
             if ('data' === $name) {
                 self::renderDataAttributes($dest, $value);
@@ -113,14 +113,12 @@ class Runtime
 
     private static function renderDataAttributes(&$dest, $value, $prefix = 'data')
     {
-        if (\is_array($value) || $value instanceof \Traversable) {
+        if (is_iterable($value)) {
             foreach ($value as $subname => $subvalue) {
                 self::renderDataAttributes($dest, $subvalue, $prefix.'-'.$subname);
             }
         } else {
-            if (!isset($dest[$prefix])) {
-                $dest[$prefix] = $value;
-            }
+            $dest[$prefix] ??= $value;
         }
     }
 
@@ -128,9 +126,9 @@ class Runtime
     {
         $result = null;
 
-        if (\is_array($values) || $values instanceof \Traversable) {
+        if (is_iterable($values)) {
             foreach ($values as $value) {
-                if (\is_array($value) || $value instanceof \Traversable) {
+                if (is_iterable($value)) {
                     $value = self::renderJoinedValue($value, $separator);
                 }
                 if (null !== $value && false !== $value) {
@@ -172,9 +170,9 @@ class Runtime
 
         $id = null;
 
-        if (\is_callable(array($object, 'getId'))) {
+        if (\is_callable([$object, 'getId'])) {
             $id = $object->getId();
-        } elseif (\is_callable(array($object, 'id'))) {
+        } elseif (\is_callable([$object, 'id'])) {
             $id = $object->id();
         }
 
@@ -203,9 +201,9 @@ class Runtime
 
     public static function getObjectRefName($object)
     {
-        return \is_callable(array($object, 'hamlObjectRef'))
+        return \is_callable([$object, 'hamlObjectRef'])
             ? $object->hamlObjectRef()
-            : \get_class($object);
+            : $object::class;
     }
 
     public static function filter(Environment $mthaml, $filter, array $context, $content)

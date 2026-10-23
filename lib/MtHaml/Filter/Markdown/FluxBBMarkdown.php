@@ -8,14 +8,9 @@ use MtHaml\Filter\Markdown;
 
 class FluxBBMarkdown extends Markdown
 {
-    private $parser;
-    private $renderer;
-
-    public function __construct(DocumentParser $parser, Renderer $renderer, $forceOptimization = false)
+    public function __construct(private readonly DocumentParser $parser, private readonly Renderer $renderer, $forceOptimization = false)
     {
         parent::__construct($forceOptimization);
-        $this->parser = $parser;
-        $this->renderer = $renderer;
     }
 
     public function filter($content, array $context, $options)

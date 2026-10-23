@@ -4,16 +4,16 @@ namespace MtHaml\Tests\Support\Php;
 
 use MtHaml\Support\Php\Executor;
 
-class ExecutorTest extends \PHPUnit_Framework_TestCase
+class ExecutorTest extends \PHPUnit\Framework\TestCase
 {
     private $cacheDir;
 
-    public function setUp()
+    public function setUp(): void
     {
         $this->cacheDir = $this->tempdir(sys_get_temp_dir());
     }
 
-    public function tearDown()
+    public function tearDown(): void
     {
         if (null !== $this->cacheDir) {
             $this->unlinkr($this->cacheDir);
@@ -24,22 +24,20 @@ class ExecutorTest extends \PHPUnit_Framework_TestCase
     {
         $tpl = __DIR__ . '/../../fixtures/Support/Php/Executor.001.haml';
 
-        $env = $this->getMockBuilder('MtHaml\Environment')
-            ->disableOriginalConstructor()
-            ->getMock();
+        $env = $this->createMock(\MtHaml\Environment::class);
 
-        $env->expects($this->any())
+        $env
             ->method('compileString')
             ->with("%p= 6 * \$var\n", $tpl)
             ->will($this->returnValue('<p><?php echo 6 * $var; ?></p>'));
 
-        $executor = new Executor($env, array(
+        $executor = new Executor($env, [
             'cache' => $this->cacheDir,
-        ));
+        ]);
 
-        $vars = array(
+        $vars = [
             'var' => 7,
-        );
+        ];
         $result = $executor->render($tpl, $vars);
 
         $this->assertSame('<p>42</p>', $result);
@@ -47,7 +45,7 @@ class ExecutorTest extends \PHPUnit_Framework_TestCase
 
     private function tempdir($root)
     {
-        if (!is_dir($root) || !is_writeable($root)) {
+        if (!is_dir($root) || !is_writable($root)) {
             throw new \Exception(sprintf(
                 "Cannot create directory at `%s`"
                 , $root
@@ -55,7 +53,7 @@ class ExecutorTest extends \PHPUnit_Framework_TestCase
         }
 
         for ($i = 0; $i < 100; $i++) {
-            $name = bin2hex(pack('d', rand()));
+            $name = bin2hex(pack('d', random_int(0, mt_getrandmax())));
             if (mkdir($root . '/' . $name)) {
                 return $root . '/' . $name;
             }

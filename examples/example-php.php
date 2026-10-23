@@ -6,9 +6,9 @@
 require __DIR__ . "/autoload.php";
 
 $haml = new MtHaml\Environment('php');
-$hamlExecutor = new MtHaml\Support\Php\Executor($haml, array(
+$hamlExecutor = new MtHaml\Support\Php\Executor($haml, [
     'cache' => sys_get_temp_dir().'/haml',
-));
+]);
 
 /*
  * Execute the template
@@ -17,9 +17,9 @@ $hamlExecutor = new MtHaml\Support\Php\Executor($haml, array(
 echo "\n\nExecuted Template:\n\n";
 
 $template = __DIR__ . '/example-php.haml';
-$variables = array(
+$variables = [
     'foo' => 'bar',
-);
+];
 
 try {
     $hamlExecutor->display($template, $variables);

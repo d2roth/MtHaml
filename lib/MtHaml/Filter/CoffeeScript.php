@@ -9,17 +9,15 @@ use CoffeeScript\Compiler;
 class CoffeeScript extends AbstractFilter
 {
     private $coffeescript;
-    private $options;
 
-    public function __construct(Compiler $coffeescript, array $options = array())
+    public function __construct(Compiler $coffeescript, private readonly array $options = [])
     {
         $this->coffeescript = $coffeescript;
-        $this->options = $options;
     }
 
     public function optimize(Renderer $renderer, Filter $node, $options)
     {
-        $renderer->write($this->filter($this->getContent($node), array(), $options));
+        $renderer->write($this->filter($this->getContent($node), [], $options));
     }
 
     public function filter($content, array $context, $options)

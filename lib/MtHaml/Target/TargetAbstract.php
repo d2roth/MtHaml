@@ -8,7 +8,7 @@ use MtHaml\Parser;
 
 abstract class TargetAbstract implements TargetInterface
 {
-    protected $options = array();
+    protected $options = [];
     protected $parserFactory;
     protected $rendererFactory;
 
@@ -19,16 +19,12 @@ abstract class TargetAbstract implements TargetInterface
 
     public function getDefaultParserFactory()
     {
-        return function (Environment $env, array $options) {
-            return new Parser;
-        };
+        return fn(Environment $env, array $options) => new Parser;
     }
 
     public function getParserFactory()
     {
-        if (null === $this->parserFactory) {
-            $this->parserFactory = $this->getDefaultParserFactory();
-        }
+        $this->parserFactory ??= $this->getDefaultParserFactory();
 
         return $this->parserFactory;
     }
@@ -47,9 +43,7 @@ abstract class TargetAbstract implements TargetInterface
 
     public function getRendererFactory()
     {
-        if (null === $this->rendererFactory) {
-            $this->rendererFactory = $this->getDefaultRendererFactory();
-        }
+        $this->rendererFactory ??= $this->getDefaultRendererFactory();
 
         return $this->rendererFactory;
     }
@@ -73,7 +67,7 @@ abstract class TargetAbstract implements TargetInterface
 
     public function compile(Environment $env, NodeAbstract $node)
     {
-        $renderer = $this->createRenderer($env, array());
+        $renderer = $this->createRenderer($env, []);
 
         $node->accept($renderer);
 

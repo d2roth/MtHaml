@@ -4,9 +4,9 @@ namespace MtHaml\Tests;
 
 use MtHaml\Indentation\Undefined;
 
-class IndentationTest extends \PHPUnit_Framework_TestCase
+class IndentationTest extends \PHPUnit\Framework\TestCase
 {
-    /** @dataProvider getTransitionData */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getTransitionData')]
     public function testTransition($expectChar, $expectWidth, $expectLevel, $expectString, array $transitions)
     {
         $i = new Undefined();
@@ -19,119 +19,111 @@ class IndentationTest extends \PHPUnit_Framework_TestCase
         $this->assertSame($expectString, $i->getString());
     }
 
-    public function getTransitionData()
+    public static function getTransitionData()
     {
-        return array(
-            'none' => array(
-                'char' => null,
-                'width' => null,
-                'level' => 0,
-                'string' => '',
-                array(''),
-            ),
-            'one' => array(
-                'char' => ' ',
-                'width' => 2,
-                'level' => 1,
-                'string' => '  ',
-                array('  '),
-            ),
-            'two' => array(
-                'char' => ' ',
-                'width' => 2,
-                'level' => 2,
-                'string' => '    ',
-                array('  ', '    '),
-            ),
-            'two, 3 spaces' => array(
-                'char' => ' ',
-                'width' => 3,
-                'level' => 2,
-                'string' => '      ',
-                array('   ', '      '),
-            ),
-            'two, 4 spaces' => array(
-                'char' => ' ',
-                'width' => 4,
-                'level' => 2,
-                'string' => '        ',
-                array('    ', '        '),
-            ),
-            'two, tabs' => array(
-                'char' => "\t",
-                'width' => 1,
-                'level' => 2,
-                'string' => "\t\t",
-                array("\t", "\t\t"),
-            ),
-            'same level' => array(
-                'char' => ' ',
-                'width' => 2,
-                'level' => 2,
-                'string' => '    ',
-                array('  ', '    ', '    '),
-            ),
-            'undent' => array(
-                'char' => ' ',
-                'width' => 2,
-                'level' => 1,
-                'string' => '  ',
-                array('  ', '    ', '  '),
-            ),
-            'undent many' => array(
-                'char' => ' ',
-                'width' => 2,
-                'level' => 1,
-                'string' => '  ',
-                array('  ', '    ', '      ', '  '),
-            ),
-            'undent to zero' => array(
-                'char' => ' ',
-                'width' => 2,
-                'level' => 0,
-                'string' => '',
-                array('  ', '    ', '      ', ''),
-            ),
-        );
+        return [
+            'none' => [
+                'expectChar' => null,
+                'expectWidth' => null,
+                'expectLevel' => 0,
+                'expectString' => '',
+                "transitions" => [''],
+            ],
+            'one' => [
+                'expectChar' => ' ',
+                'expectWidth' => 2,
+                'expectLevel' => 1,
+                'expectString' => '  ',
+                "transitions" => ['  '],
+            ],
+            'two' => [
+                'expectChar' => ' ',
+                'expectWidth' => 2,
+                'expectLevel' => 2,
+                'expectString' => '    ',
+                "transitions" => ['  ', '    '],
+            ],
+            'two, 3 spaces' => [
+                'expectChar' => ' ',
+                'expectWidth' => 3,
+                'expectLevel' => 2,
+                'expectString' => '      ',
+                "transitions" => ['   ', '      '],
+            ],
+            'two, 4 spaces' => [
+                'expectChar' => ' ',
+                'expectWidth' => 4,
+                'expectLevel' => 2,
+                'expectString' => '        ',
+                "transitions" => ['    ', '        '],
+            ],
+            'two, tabs' => [
+                'expectChar' => "\t",
+                'expectWidth' => 1,
+                'expectLevel' => 2,
+                'expectString' => "\t\t",
+                "transitions" => ["\t", "\t\t"],
+            ],
+            'same level' => [
+                'expectChar' => ' ',
+                'expectWidth' => 2,
+                'expectLevel' => 2,
+                'expectString' => '    ',
+                "transitions" => ['  ', '    ', '    '],
+            ],
+            'undent' => [
+                'expectChar' => ' ',
+                'expectWidth' => 2,
+                'expectLevel' => 1,
+                'expectString' => '  ',
+                "transitions" => ['  ', '    ', '  '],
+            ],
+            'undent many' => [
+                'expectChar' => ' ',
+                'expectWidth' => 2,
+                'expectLevel' => 1,
+                'expectString' => '  ',
+                "transitions" => ['  ', '    ', '      ', '  '],
+            ],
+            'undent to zero' => [
+                'expectChar' => ' ',
+                'expectWidth' => 2,
+                'expectLevel' => 0,
+                'expectString' => '',
+                "transitions" => ['  ', '    ', '      ', ''],
+            ],
+        ];
     }
 
-    /**
-     * @expectedException MtHaml\Indentation\IndentationException
-     * @expectedExceptionMessage Indentation can use only tabs or spaces
-     */
     public function testOnlySpacesAndTabsAreAllowed()
     {
+        $this->expectException(\MtHaml\Indentation\IndentationException::class);
+        $this->expectExceptionMessageIsOrContains('Indentation can use only tabs or spaces');
         $i = new Undefined();
         $i->newLevel("_");
     }
 
-    /**
-     * @expectedException MtHaml\Indentation\IndentationException
-     * @expectedExceptionMessage Indentation can't use both tabs and spaces
-     */
     public function testCanNotMixTabsAndSpaces()
     {
+        $this->expectException(\MtHaml\Indentation\IndentationException::class);
+        $this->expectExceptionMessageIsOrContains('Indentation can\'t use both tabs and spaces');
         $i = new Undefined();
         $i->newLevel(" \t");
     }
 
-    /**
-     * @expectedException MtHaml\Indentation\IndentationException
-     * @expectedExceptionMessage The line was indented more than one level deeper than the previous line
-     */
     public function testCanOnlyIndentOneLevelAtOnce()
     {
+        $this->expectException(\MtHaml\Indentation\IndentationException::class);
+        $this->expectExceptionMessageIsOrContains('The line was indented more than one level deeper than the previous line');
         $i = new Undefined();
         $i = $i->newLevel(" ");
         $i = $i->newLevel("    ");
     }
 
-    /**
-     * @expectedException MtHaml\Indentation\IndentationException
-     * @expectedExceptionMessage Inconsistent indentation: 3 is not a multiple of 2
-     */
     public function testWidthMustBeConsistent()
     {
+        $this->expectException(\MtHaml\Indentation\IndentationException::class);
+        $this->expectExceptionMessageIsOrContains('Inconsistent indentation: 3 is not a multiple of 2');
         $i = new Undefined();
         $i = $i->newLevel("  ");
         $i = $i->newLevel("   ");

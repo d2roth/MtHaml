@@ -9,7 +9,7 @@ require_once __DIR__ . '/TestCase.php';
 
 class NodeVisitorsTest extends TestCase
 {
-    /** @dataProvider getAutocloseFixtures */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getAutocloseFixtures')]
     public function testAutoclose($file)
     {
         $parts = $this->parseTestFile($file);
@@ -35,10 +35,8 @@ class NodeVisitorsTest extends TestCase
 
     }
 
-    public function getAutocloseFixtures()
+    public static function getAutocloseFixtures()
     {
-        return array_map(function ($file) {
-            return array($file);
-        }, glob(__DIR__ . '/fixtures/nodevisitors/*.test'));
+        return array_map(fn($file) => [$file], glob(__DIR__ . '/fixtures/nodevisitors/*.test'));
     }
 }

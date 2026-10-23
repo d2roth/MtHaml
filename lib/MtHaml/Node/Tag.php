@@ -9,17 +9,12 @@ class Tag extends NestAbstract
     const FLAG_REMOVE_INNER_WHITESPACES = 1;
     const FLAG_REMOVE_OUTER_WHITESPACES = 2;
     const FLAG_SELF_CLOSE = 4;
-
-    protected $tagName;
     protected $attributes;
-    protected $flags;
 
-    public function __construct(array $position, $tagName, array $attributes, $flags = 0)
+    public function __construct(array $position, protected $tagName, array $attributes, protected $flags = 0)
     {
         parent::__construct($position);
-        $this->tagName = $tagName;
         $this->attributes = $attributes;
-        $this->flags = $flags;
     }
 
     public function getTagName()

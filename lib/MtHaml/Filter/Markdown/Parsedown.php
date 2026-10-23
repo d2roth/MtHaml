@@ -6,12 +6,9 @@ use MtHaml\Filter\Markdown;
 
 class Parsedown extends Markdown
 {
-    private $markdown;
-
-    public function __construct(\Parsedown $markdown, $forceOptimization = false)
+    public function __construct(private readonly \Parsedown $markdown, $forceOptimization = false)
     {
         parent::__construct($forceOptimization);
-        $this->markdown = $markdown;
     }
 
     public function filter($content, array $context, $options)

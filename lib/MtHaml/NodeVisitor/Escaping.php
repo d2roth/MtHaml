@@ -19,16 +19,11 @@ class Escaping extends NodeVisitorAbstract
     /** do auto-escape, but do not double-escape entities (haml compat) */
     const ESCAPE_ONCE = 3;
 
-    protected $escapeHtml;
-    protected $escapeAttrs;
-
     protected $inAttr = 0;
     protected $inInterpolatedString = 0;
 
-    public function __construct($escapeHtml = self::ESCAPE_TRUE, $escapeAttrs = self::ESCAPE_TRUE)
+    public function __construct(protected $escapeHtml = self::ESCAPE_TRUE, protected $escapeAttrs = self::ESCAPE_TRUE)
     {
-        $this->escapeHtml = $escapeHtml;
-        $this->escapeAttrs = $escapeAttrs;
     }
 
     protected function escape(NodeAbstract $node)

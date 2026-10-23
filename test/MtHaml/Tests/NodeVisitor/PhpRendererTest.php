@@ -7,11 +7,9 @@ use MtHaml\Environment;
 use MtHaml\Node\InterpolatedString;
 use MtHaml\Node\Text;
 
-class PhpRendererTest extends \PHPUnit_Framework_TestCase
+class PhpRendererTest extends \PHPUnit\Framework\TestCase
 {
-    /**
-     * @dataProvider getTestTrimInlineCommentsData
-     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getTestTrimInlineCommentsData')]
     public function testTrimInlineComments($expect, $code)
     {
         $env = new Environment('php');
@@ -20,47 +18,45 @@ class PhpRendererTest extends \PHPUnit_Framework_TestCase
         $this->assertSame($expect, $result);
     }
 
-    public function getTestTrimInlineCommentsData()
+    public static function getTestTrimInlineCommentsData()
     {
-        return array(
-            'no comments' => array('1 + 2', '1 + 2'),
-            '# comment' => array('1 + 2', '1 + 2 # comment'),
-            '// comment' => array('1 + 2', '1 + 2 // comment'),
-            'comment without whitespace' => array('1 + 2', '1 + 2// comment'),
+        return [
+            'no comments' => ['1 + 2', '1 + 2'],
+            '# comment' => ['1 + 2', '1 + 2 # comment'],
+            '// comment' => ['1 + 2', '1 + 2 // comment'],
+            'comment without whitespace' => ['1 + 2', '1 + 2// comment'],
 
-            'double quoted string' => array(
+            'double quoted string' => [
                 '"foo"', '"foo" # bar'
-            ),
-            'double quoted string with escapes' => array(
+            ],
+            'double quoted string with escapes' => [
                 '"f\\\\o\\"o\n"', '"f\\\\o\\"o\n" # bar'
-            ),
-            'single quoted string' => array(
+            ],
+            'single quoted string' => [
                 '\'foo\'', '\'foo\' # bar'
-            ),
-            'single quoted string with escapes' => array(
+            ],
+            'single quoted string with escapes' => [
                 '\'f\\\\o\\\'o\'', '\'f\\\\o\\\'o\' # bar'
-            ),
-            'backticks string' => array(
+            ],
+            'backticks string' => [
                 '`foo`', '`foo` # bar'
-            ),
-            'backticks string with escapes' => array(
+            ],
+            'backticks string with escapes' => [
                 '`f\\\\o\\`o`', '`f\\\\o\\`o` # bar'
-            ),
-            'double quoted string with #' => array(
+            ],
+            'double quoted string with #' => [
                 '"fo#o"', '"fo#o" # bar'
-            ),
-            '# in comment' => array(
+            ],
+            '# in comment' => [
                 '"foo"', '"foo" # b # a # r'
-            ),
-        );
+            ],
+        ];
     }
 
-    /** @dataProvider getPhpOpenTagsAreEscapedData */
+    #[\PHPUnit\Framework\Attributes\DataProvider('getPhpOpenTagsAreEscapedData')]
     public function testPhpOpenTagsAreEscaped($expect, $node)
     {
-        $env = $this->getMockBuilder('MtHaml\Environment')
-            ->disableOriginalConstructor()
-            ->getMock();
+        $env = $this->createStub(\MtHaml\Environment::class);
 
         $r = new PhpRenderer($env);
 
@@ -71,43 +67,35 @@ class PhpRendererTest extends \PHPUnit_Framework_TestCase
         $this->assertSame($expect, $output);
     }
 
-    public function getPhpOpenTagsAreEscapedData()
+    public static function getPhpOpenTagsAreEscapedData()
     {
-        $pos = array(0, 0);
+        $pos = [0, 0];
 
-        return array(
-            'middle' => array(
+        return [
+            'middle' => [
                 'expect' => "foo <?php echo '<?'; ?> bar",
-                'node' => function () use ($pos) {
-                    return new Text($pos, "foo <? bar");
-                },
-            ),
-            '? leading in node, not preceeded by <' => array(
+                'node' => fn() => new Text($pos, "foo <? bar"),
+            ],
+            '? leading in node, not preceeded by <' => [
                 'expect' => "foo ? bar",
-                'nodes' => function () use ($pos) {
-                    return new InterpolatedString($pos, array(
-                        new Text($pos, 'foo '),
-                        new Text($pos, '? bar'),
-                    ));
-                },
-            ),
-            '? leading in node, preceeded by <' => array(
+                'node' => fn() => new InterpolatedString($pos, [
+                    new Text($pos, 'foo '),
+                    new Text($pos, '? bar'),
+                ]),
+            ],
+            '? leading in node, preceeded by <' => [
                 'expect' => "foo <<?php echo '?'; ?> bar",
-                'nodes' => function () use ($pos) {
-                    return new InterpolatedString($pos, array(
-                        new Text($pos, 'foo <'),
-                        new Text($pos, '? bar'),
-                    ));
-                },
-            ),
-            '? leading in node, globally leading' => array(
+                'node' => fn() => new InterpolatedString($pos, [
+                    new Text($pos, 'foo <'),
+                    new Text($pos, '? bar'),
+                ]),
+            ],
+            '? leading in node, globally leading' => [
                 'expect' => "<?php echo '?'; ?> bar",
-                'nodes' => function () use ($pos) {
-                    return new InterpolatedString($pos, array(
-                        new Text($pos, '? bar'),
-                    ));
-                },
-            ),
-        );
+                'node' => fn() => new InterpolatedString($pos, [
+                    new Text($pos, '? bar'),
+                ]),
+            ],
+        ];
     }
 }

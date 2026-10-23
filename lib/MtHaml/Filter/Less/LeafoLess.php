@@ -6,11 +6,8 @@ use MtHaml\Filter\Less;
 
 class LeafoLess extends Less
 {
-    private $less;
-
-    public function __construct(\lessc $less)
+    public function __construct(private readonly \lessc $less)
     {
-        $this->less = $less;
     }
 
     public function getCss($content, array $context, $options)

@@ -2,9 +2,9 @@
 
 namespace MtHaml\Tests;
 
-class TestCase extends \PHPUnit_Framework_TestCase
+class TestCase extends \PHPUnit\Framework\TestCase
 {
-    public function assertException($parts, \Exception $e = null)
+    public function assertException($parts, ?\Exception $e = null)
     {
         if (empty($parts['EXCEPTION'])) {
             if (null !== $e) {
@@ -14,23 +14,23 @@ class TestCase extends \PHPUnit_Framework_TestCase
             return;
         }
 
-        list($class, $message) = explode("\n", $parts['EXCEPTION'], 2);
+        [$class, $message] = explode("\n", $parts['EXCEPTION'], 2);
 
         if (!empty($class)) {
             if (null === $e) {
                 $this->assertThat(
                     NULL,
-                    new \PHPUnit_Framework_Constraint_Exception($class)
+                    new \PHPUnit\Framework\Constraint\Exception($class)
                 );
             }
-            if (get_class($e) !== $class) {
+            if (($e !== null ? $e::class : self::class) !== $class) {
                 throw $e;
             }
         }
         if (!empty($message)) {
             $re = addcslashes($message, '~');
             $re = "~^($re)$~";
-            $this->assertRegexp($re, $e->getMessage());
+            $this->assertMatchesRegularExpression($re, $e->getMessage());
         }
     }
 
@@ -38,7 +38,7 @@ class TestCase extends \PHPUnit_Framework_TestCase
     {
         $contents = file_get_contents($file);
         $splits = preg_split('#^--([^-]*)--$#m', $contents, -1, PREG_SPLIT_DELIM_CAPTURE);
-        $parts = array();
+        $parts = [];
 
         while (false !== $key = next($splits)) {
             $parts[$key] = substr(next($splits), 1, -1);

@@ -4,8 +4,6 @@ namespace MtHaml\Indentation;
 
 class Indentation implements IndentationInterface
 {
-    private $char;
-    private $width;
     private $level;
 
     public static function oneLevel($indent)
@@ -71,17 +69,14 @@ class Indentation implements IndentationInterface
         return $char;
     }
 
-    private function __construct($char, $width, $indent)
+    private function __construct(private $char, private $width, $indent)
     {
-        $this->char = $char;
-        $this->width = $width;
-
-        if (0 !== (strlen($indent) % $width)) {
+        if (0 !== (strlen($indent) % $this->width)) {
             $msg = sprintf('Inconsistent indentation: %d is not a multiple of %d', strlen($indent), $this->width);
             throw new IndentationException($msg);
         }
 
-        $this->level = strlen($indent) / $width;
+        $this->level = strlen($indent) / $this->width;
     }
 
     private function checkSameChar($char)

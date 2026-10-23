@@ -8,7 +8,7 @@ use MtHaml\NodeVisitor\NodeVisitorInterface;
 abstract class NestAbstract extends NodeAbstract implements NestInterface
 {
     private $content;
-    private $childs = array();
+    private $childs = [];
 
     public function addChild(NodeAbstract $node)
     {

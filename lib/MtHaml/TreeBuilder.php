@@ -27,7 +27,7 @@ class TreeBuilder
 
     public function __construct()
     {
-        $this->parentStack = array();
+        $this->parentStack = [];
         $this->parent = new Root();
     }
 

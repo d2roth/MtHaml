@@ -14,7 +14,7 @@ class InterpolatedString extends NodeAbstract
 {
     protected $childs;
 
-    public function __construct(array $position, array $childs = array())
+    public function __construct(array $position, array $childs = [])
     {
         parent::__construct($position);
         $this->childs = $childs;
@@ -27,7 +27,7 @@ class InterpolatedString extends NodeAbstract
     {
 
         if (!$child instanceof Text && !$child instanceof Insert) {
-            throw new \InvalidArgumentException(sprintf('Argument 1 passed to %s() must be an instance of MtHaml\Node\Text or MtHaml\Node\Insert, instance of %s given', __METHOD__, get_class($child)));
+            throw new \InvalidArgumentException(sprintf('Argument 1 passed to %s() must be an instance of MtHaml\Node\Text or MtHaml\Node\Insert, instance of %s given', __METHOD__, $child::class));
         }
 
         $this->childs[] = $child;
