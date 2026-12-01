@@ -6,7 +6,7 @@ echo $env->compileString($parts['HAML'], "$file.haml");
 --HAML--
 !!! invalid
 --EXPECT--
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 
---EXCEPTION--
-PHPUnit_Framework_Error_Warning
+--E_USER_WARNING--
 No such doctype '!!! invalid' for the format 'xhtml'. Available doctypes for the current format are: '!!!', '!!! strict', '!!! frameset', '!!! 5', '!!! 1.1', '!!! basic', '!!! mobile', '!!! rdfa'

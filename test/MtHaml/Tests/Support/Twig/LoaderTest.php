@@ -14,11 +14,11 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
         $env->expects($this->never())
             ->method('compileString');
 
-        $loader = $this->createMock('Twig_LoaderInterface');
+        $loader = $this->createMock(\Twig\Loader\LoaderInterface::class);
 
         $loader->expects($this->once())
             ->method($this->getSourceMethod)
-            ->will($this->returnValue($this->getSource('<h1>{{ title }}</h1>', 'template.twig')));
+            ->willReturn($this->getSource('<h1>{{ title }}</h1>', 'template.twig'));
 
         $hamlLoader = new Loader($env, $loader);
         $hamlLoader->{$this->getSourceMethod}('template.twig');
@@ -31,13 +31,13 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
         $env->expects($this->once())
             ->method('compileString')
             ->with('%h1= title')
-            ->will($this->returnValue('<h1>{{ title }}</h1>'));
+            ->willReturn('<h1>{{ title }}</h1>');
 
-        $loader = $this->createMock('Twig_LoaderInterface');
+        $loader = $this->createMock(\Twig\Loader\LoaderInterface::class);
 
         $loader->expects($this->once())
             ->method($this->getSourceMethod)
-            ->will($this->returnValue($this->getSource('%h1= title', 'template.haml')));
+            ->willReturn($this->getSource('%h1= title', 'template.haml'));
 
         $hamlLoader = new Loader($env, $loader);
         $hamlLoader->{$this->getSourceMethod}('template.haml');
@@ -50,13 +50,13 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
         $env->expects($this->once())
             ->method('compileString')
             ->with('           %h1= title')
-            ->will($this->returnValue('<h1>{{ title }}</h1>', 'template.twig'));
+            ->willReturn('<h1>{{ title }}</h1>', 'template.twig');
 
-        $loader = $this->createMock('Twig_LoaderInterface');
+        $loader = $this->createMock(\Twig\Loader\LoaderInterface::class);
 
         $loader->expects($this->once())
             ->method($this->getSourceMethod)
-            ->will($this->returnValue($this->getSource('{% haml %} %h1= title', 'template.twig')));
+            ->willReturn($this->getSource('{% haml %} %h1= title', 'template.twig'));
 
         $hamlLoader = new Loader($env, $loader);
         $hamlLoader->{$this->getSourceMethod}('template.twig');
@@ -73,7 +73,7 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     protected function setUp(): void
     {
-        $loader = $this->createMock('Twig_LoaderInterface');
+        $loader = $this->createMock(\Twig\Loader\LoaderInterface::class);
         $this->getSourceMethod = method_exists($loader, 'getSourceContext') ? 'getSourceContext' : 'getSource';
     }
 }

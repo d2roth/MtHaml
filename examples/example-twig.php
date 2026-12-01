@@ -13,7 +13,7 @@ $haml = new MtHaml\Environment('twig', [
     'enable_escaper' => false, // twig does that already
 ]);
 
-$arrayLoader = new Twig_Loader_Filesystem([
+$arrayLoader = new \Twig\Loader\Filesystem([
     __DIR__,
 ]);
 
@@ -24,7 +24,7 @@ $arrayLoader = new Twig_Loader_Filesystem([
 
 $hamlLoader = new MtHaml\Support\Twig\Loader($haml, $arrayLoader);
 
-$twig = new Twig_Environment($hamlLoader);
+$twig = new \Twig\Environment($hamlLoader);
 
 /*
  * Register the Twig extension. Compiled templates sometimes need this to

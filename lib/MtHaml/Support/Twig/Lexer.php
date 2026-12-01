@@ -18,7 +18,7 @@ use MtHaml\Environment;
  * $twig->setLexer($lexer);
  * </code>
  */
-class Lexer implements \Twig_LexerInterface
+class Lexer implements \Twig\LexerInterface
 {
     protected $env;
     protected $lexer;
@@ -28,7 +28,7 @@ class Lexer implements \Twig_LexerInterface
         $this->env = $env;
     }
 
-    public function setLexer(\Twig_LexerInterface $lexer)
+    public function setLexer(\Twig\LexerInterface $lexer)
     {
         $this->lexer = $lexer;
     }

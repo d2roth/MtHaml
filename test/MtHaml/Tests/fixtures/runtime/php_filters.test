@@ -1,7 +1,7 @@
 --FILE--
 <?php
 $mthaml = new MtHaml\Environment('php', array('mthaml_variable' => '$mthaml'));
-$mthaml->addFilter('twig', new MtHaml\Filter\Twig(new Twig_Environment(new Twig_Loader_Array(array()))));
+$mthaml->addFilter('twig', new MtHaml\Filter\Twig(new \Twig\Environment(new \Twig\Loader\ArrayLoader(array()))));
 
 $source = $mthaml->compileString($parts['HAML'], "$file.haml");
 $foo = '-foo-';

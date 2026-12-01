@@ -2,14 +2,14 @@
 
 namespace MtHaml\Filter\Markdown;
 
-use League\CommonMark\Converter;
+use League\CommonMark\CommonMarkConverter;
 use MtHaml\Filter\Markdown;
 
 class CommonMark extends Markdown
 {
     private $converter;
 
-    public function __construct(Converter $converter, $forceOptimization = false)
+    public function __construct(CommonMarkConverter $converter, $forceOptimization = false)
     {
         parent::__construct($forceOptimization);
         $this->converter = $converter;

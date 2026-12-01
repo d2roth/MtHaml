@@ -17,12 +17,12 @@ use MtHaml\Environment;
  * $twig->setLoader($mthaml, new \MtHaml\Support\Twig\Loader($origLoader));
  * </code>
  */
-class Loader implements \Twig_LoaderInterface, \Twig_ExistsLoaderInterface, \Twig_SourceContextLoaderInterface
+class Loader implements \Twig\Loader\LoaderInterface
 {
     protected $env;
     protected $loader;
 
-    public function __construct(Environment $env, \Twig_LoaderInterface $loader)
+    public function __construct(Environment $env, \Twig\Loader\LoaderInterface $loader)
     {
         $this->env = $env;
         $this->loader = $loader;
@@ -51,7 +51,7 @@ class Loader implements \Twig_LoaderInterface, \Twig_ExistsLoaderInterface, \Twi
      * Support Twig 2.x
      * {@inheritdoc}
      */
-    public function getSourceContext($name)
+    public function getSourceContext(string $name): \Twig\Source
     {
         $context = $this->loader->getSourceContext($name);
         $source = $context->getCode();
@@ -70,7 +70,7 @@ class Loader implements \Twig_LoaderInterface, \Twig_ExistsLoaderInterface, \Twi
     /**
      * {@inheritdoc}
      */
-    public function getCacheKey($name)
+    public function getCacheKey(string $name): string
     {
         return $this->loader->getCacheKey($name);
     }
@@ -78,7 +78,7 @@ class Loader implements \Twig_LoaderInterface, \Twig_ExistsLoaderInterface, \Twi
     /**
      * {@inheritdoc}
      */
-    public function isFresh($name, $time)
+    public function isFresh(string $name, int $time): bool
     {
         return $this->loader->isFresh($name, $time);
     }
@@ -86,16 +86,16 @@ class Loader implements \Twig_LoaderInterface, \Twig_ExistsLoaderInterface, \Twi
     /**
      * {@inheritdoc}
      */
-    public function exists($name)
+    public function exists(string $name)
     {
-        if ($this->loader instanceof \Twig_ExistsLoaderInterface) {
+        if ($this->loader instanceof \Twig\Loader\LoaderInterface) {
             return $this->loader->exists($name);
         } else {
             try {
                 $this->loader->getSource($name);
 
                 return true;
-            } catch (\Twig_Error_Loader) {
+            } catch (\Twig\Error\Loader) {
                 return false;
             }
         }

@@ -2,10 +2,13 @@
 
 namespace MtHaml\Tests;
 
+use Exception;
+
 require_once __DIR__ . '/TestCase.php';
 
 class EnvironmentTest extends TestCase
 {
+
     #[\PHPUnit\Framework\Attributes\DataProvider('getEnvironmentTests')]
     public function testEnvironment($file)
     {
@@ -28,6 +31,10 @@ class EnvironmentTest extends TestCase
             }
         }
 
+        if (isset($parts['E_USER_WARNING'])) {
+            $this->expectUserWarning();
+        }
+
         try {
             ob_start();
             require $file . '.php';
@@ -38,7 +45,13 @@ class EnvironmentTest extends TestCase
 
             return;
         }
-        $this->assertException($parts);
+
+        if( isset($parts['E_USER_WARNING']) ) {
+            $this->assertUserWarning($parts);
+        }
+        if( isset($parts['EXCEPTION']) ){
+            $this->assertException($parts);
+        }
 
         file_put_contents($file . '.out', $out);
 

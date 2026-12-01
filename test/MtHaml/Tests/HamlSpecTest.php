@@ -38,10 +38,10 @@ class HamlSpecTest extends \PHPUnit\Framework\TestCase
         $env = new Environment('twig', $config);
         $str = $env->compileString($test['haml'], "$name.haml");
 
-        $loader = new \Twig_Loader_Array([
+        $loader = new \Twig\Loader\ArrayLoader([
             'test.twig' => $str,
         ]);
-        $twig = new \Twig_Environment($loader);
+        $twig = new \Twig\Environment($loader);
         $twig->addExtension(new Extension);
 
         $html = $twig->render('test.twig', $locals);

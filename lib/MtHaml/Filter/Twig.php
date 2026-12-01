@@ -11,7 +11,7 @@ class Twig extends AbstractFilter
     public function __construct(private $twig = null)
     {
         if (null !== $this->twig && !function_exists('twig_template_from_string')) {
-            $this->twig->addExtension(new \Twig_Extension_StringLoader());
+            $this->twig->addExtension(new \Twig\Extension\StringLoader());
         }
     }
 

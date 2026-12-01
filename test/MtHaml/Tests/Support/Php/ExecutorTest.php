@@ -29,7 +29,7 @@ class ExecutorTest extends \PHPUnit\Framework\TestCase
         $env
             ->method('compileString')
             ->with("%p= 6 * \$var\n", $tpl)
-            ->will($this->returnValue('<p><?php echo 6 * $var; ?></p>'));
+            ->willReturn('<p><?php echo 6 * $var; ?></p>');
 
         $executor = new Executor($env, [
             'cache' => $this->cacheDir,

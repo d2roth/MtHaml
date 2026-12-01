@@ -4,7 +4,7 @@ namespace MtHaml\Tests\Node;
 
 use MtHaml\Node\Doctype;
 
-class DoctypeTest extends \PHPUnit\Framework\TestCase
+class DoctypeTest extends \MtHaml\Tests\TestCase
 {
     #[\PHPUnit\Framework\Attributes\DataProvider('getGetDoctypeReturnsDefaultOneWhenInvalidData')]
     public function testGetDoctypeReturnsDefaultOneWhenInvalid($format, $doctype)
@@ -23,22 +23,42 @@ class DoctypeTest extends \PHPUnit\Framework\TestCase
         ];
     }
 
+    // public function expectUserWarning(string $message, callable $callback){
+    //     $warnings = [];
+    //     set_error_handler(
+    //         static function (int $severity, string $message) use (&$warnings): bool {
+    //             if ($severity !== E_USER_WARNING) {
+    //                 return false;
+    //             }
+
+    //             $warnings[] = $message;
+
+    //             return true;
+    //         }
+    //     );
+
+    //     try {
+    //         $callback();
+    //     } finally {
+    //         restore_error_handler();
+    //     }
+
+    //     $this->assertNotEmpty($warnings);
+    //     $this->assertSame($message, $warnings[0]);
+    // }
+
     #[\PHPUnit\Framework\Attributes\DataProvider('getGetDoctypeTriggersWarningWhenInvalidData')]
     public function testGetDoctypeTriggersWarningWhenInvalid($format, $msg)
     {
+        $this->expectUserWarning();
         $node = new Doctype(['lineno' => 0, 'column' => 0], 'invalid', null);
-
+        
         $e = null;
-
-        try {
-            $node->getDoctype($format);
-        } catch (\Exception $e) {
-        }
-
-        $this->assertNotNull($e);
-        $this->assertInstanceOf('PHPUnit_Framework_Error_Warning', $e);
-        $this->assertSame($msg, $e->getMessage());
-
+        
+        $node->getDoctype($format);
+        
+        $warnings = $this->getUserWarnings();
+        $this->assertContains($msg, $warnings);
     }
 
     public static function getGetDoctypeTriggersWarningWhenInvalidData()

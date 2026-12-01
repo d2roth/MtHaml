@@ -4,31 +4,31 @@ namespace MtHaml\Support\Twig;
 
 use MtHaml\Environment;
 
-class Extension extends \Twig_Extension
+class Extension extends \Twig\Extension\AbstractExtension
 {
     public function __construct(private readonly ?Environment $mthaml = null)
     {
     }
 
-    public function getFunctions()
+    public function getFunctions(): array
     {
         return [
-            new \Twig_SimpleFunction('mthaml_attributes', 'MtHaml\Runtime::renderAttributes'),
-            new \Twig_SimpleFunction('mthaml_attribute_interpolation', 'MtHaml\Runtime\AttributeInterpolation::create'),
-            new \Twig_SimpleFunction('mthaml_attribute_list', 'MtHaml\Runtime\AttributeList::create'),
-            new \Twig_SimpleFunction('mthaml_object_ref_class', 'MtHaml\Runtime::renderObjectRefClass'),
-            new \Twig_SimpleFunction('mthaml_object_ref_id', 'MtHaml\Runtime::renderObjectRefId'),
+            new \Twig\TwigFunction('mthaml_attributes', 'MtHaml\Runtime::renderAttributes'),
+            new \Twig\TwigFunction('mthaml_attribute_interpolation', 'MtHaml\Runtime\AttributeInterpolation::create'),
+            new \Twig\TwigFunction('mthaml_attribute_list', 'MtHaml\Runtime\AttributeList::create'),
+            new \Twig\TwigFunction('mthaml_object_ref_class', 'MtHaml\Runtime::renderObjectRefClass'),
+            new \Twig\TwigFunction('mthaml_object_ref_id', 'MtHaml\Runtime::renderObjectRefId'),
         ];
     }
 
-    public function getFilters()
+    public function getFilters(): array
     {
         if (null === $this->mthaml) {
             return [];
         }
 
         return [
-            new \Twig_SimpleFilter('mthaml_*', $this->filter(...), ['needs_context' => true, 'is_safe' => ['html']]),
+            new \Twig\TwigFilter('mthaml_*', $this->filter(...), ['needs_context' => true, 'is_safe' => ['html']]),
         ];
     }
 

@@ -6,7 +6,7 @@ echo $env->compileString($parts['HAML'], "$file.haml");
 --HAML--
 !!! invalid
 --EXPECT--
+<!DOCTYPE html>
 
---EXCEPTION--
-PHPUnit_Framework_Error_Warning
+--E_USER_WARNING--
 No such doctype '!!! invalid' for the format 'html5'. Available doctypes for the current format are: '!!!', '!!! 5'

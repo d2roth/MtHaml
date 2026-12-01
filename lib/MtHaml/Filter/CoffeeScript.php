@@ -8,11 +8,8 @@ use CoffeeScript\Compiler;
 
 class CoffeeScript extends AbstractFilter
 {
-    private $coffeescript;
-
-    public function __construct(Compiler $coffeescript, private readonly array $options = [])
+    public function __construct(private readonly Compiler $coffeescript, private readonly array $options = [])
     {
-        $this->coffeescript = $coffeescript;
     }
 
     public function optimize(Renderer $renderer, Filter $node, $options)
