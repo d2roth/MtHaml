@@ -98,7 +98,7 @@ class IndentationTest extends \PHPUnit\Framework\TestCase
     public function testOnlySpacesAndTabsAreAllowed()
     {
         $this->expectException(\MtHaml\Indentation\IndentationException::class);
-        $this->expectExceptionMessageIsOrContains('Indentation can use only tabs or spaces');
+        $this->expectExceptionMessageMatches('/' . preg_quote('Indentation can use only tabs or spaces', '/') . '/');
         $i = new Undefined();
         $i->newLevel("_");
     }
@@ -106,7 +106,7 @@ class IndentationTest extends \PHPUnit\Framework\TestCase
     public function testCanNotMixTabsAndSpaces()
     {
         $this->expectException(\MtHaml\Indentation\IndentationException::class);
-        $this->expectExceptionMessageIsOrContains('Indentation can\'t use both tabs and spaces');
+        $this->expectExceptionMessageMatches('/' . preg_quote('Indentation can\'t use both tabs and spaces', '/') . '/');
         $i = new Undefined();
         $i->newLevel(" \t");
     }
@@ -114,7 +114,7 @@ class IndentationTest extends \PHPUnit\Framework\TestCase
     public function testCanOnlyIndentOneLevelAtOnce()
     {
         $this->expectException(\MtHaml\Indentation\IndentationException::class);
-        $this->expectExceptionMessageIsOrContains('The line was indented more than one level deeper than the previous line');
+        $this->expectExceptionMessageMatches('/' . preg_quote('The line was indented more than one level deeper than the previous line', '/') . '/');
         $i = new Undefined();
         $i = $i->newLevel(" ");
         $i = $i->newLevel("    ");
@@ -123,7 +123,7 @@ class IndentationTest extends \PHPUnit\Framework\TestCase
     public function testWidthMustBeConsistent()
     {
         $this->expectException(\MtHaml\Indentation\IndentationException::class);
-        $this->expectExceptionMessageIsOrContains('Inconsistent indentation: 3 is not a multiple of 2');
+        $this->expectExceptionMessageMatches('/' . preg_quote('Inconsistent indentation: 3 is not a multiple of 2', '/') . '/');
         $i = new Undefined();
         $i = $i->newLevel("  ");
         $i = $i->newLevel("   ");

@@ -89,7 +89,7 @@ class Buffer
 
     public function match($pattern, &$match = null, $eat = true)
     {
-        if ($count = preg_match($pattern, $this->line, $match, PREG_OFFSET_CAPTURE)) {
+        if ($count = preg_match($pattern, (string) $this->line, $match, PREG_OFFSET_CAPTURE)) {
             $pos = [];
 
             foreach ($match as $key => &$capture) {

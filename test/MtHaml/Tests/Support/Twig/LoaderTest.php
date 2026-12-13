@@ -73,7 +73,6 @@ class LoaderTest extends \PHPUnit\Framework\TestCase
 
     protected function setUp(): void
     {
-        $loader = $this->createMock(\Twig\Loader\LoaderInterface::class);
-        $this->getSourceMethod = method_exists($loader, 'getSourceContext') ? 'getSourceContext' : 'getSource';
+        $this->getSourceMethod = method_exists(\Twig\Loader\LoaderInterface::class, 'getSourceContext') ? 'getSourceContext' : 'getSource';
     }
 }

@@ -27,6 +27,7 @@ class ExecutorTest extends \PHPUnit\Framework\TestCase
         $env = $this->createMock(\MtHaml\Environment::class);
 
         $env
+            ->expects($this->atLeastOnce())
             ->method('compileString')
             ->with("%p= 6 * \$var\n", $tpl)
             ->willReturn('<p><?php echo 6 * $var; ?></p>');

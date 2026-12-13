@@ -30,7 +30,7 @@ class Undefined implements IndentationInterface
 
     public function getString($levelOffset = 0, $fallback = null)
     {
-        $char = substr($fallback, 0, 1);
+        $char = substr((string) $fallback, 0, 1);
         if (' ' === $char || "\t" === $char) {
             return $char;
         }

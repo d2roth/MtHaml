@@ -37,7 +37,7 @@
         "kzykhys/ciconia": "~1",
         "fluxbb/commonmark": "~1@dev",
         "gregwar/rst": "^1.0",
-        "phpunit/phpunit": "^13.4",
+        "phpunit/phpunit": "^11.5 || ^13.4",
         "rector/rector": "^2.1"
     },
     "suggest": {

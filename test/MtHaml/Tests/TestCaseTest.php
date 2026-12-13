@@ -21,7 +21,7 @@ class TestCaseTest extends TestCase
     public function testAssertExceptionFailsIfExpectedButNothingThrown()
     {
         $this->expectException(\PHPUnit\Framework\ExpectationFailedException::class);
-        $this->expectExceptionMessageIsOrContains('Failed asserting that exception of type "Foo"');
+        $this->expectExceptionMessageMatches('/' . preg_quote('Failed asserting that exception of type "Foo"', '/') . '/');
         $this->assertException(['EXCEPTION' => "Foo\n"], null);
     }
 
@@ -35,7 +35,7 @@ class TestCaseTest extends TestCase
     public function testAssertExceptionFailsIfMessageDoesNotMatch()
     {
         $this->expectException(\PHPUnit\Framework\ExpectationFailedException::class);
-        $this->expectExceptionMessageIsOrContains('Failed asserting that \'foo\' matches PCRE pattern "~^(bar)$~".');
+        $this->expectExceptionMessageMatches('/' . preg_quote('Failed asserting that \'foo\' matches PCRE pattern "~^(bar)$~".', '/') . '/');
         $e = new \Exception('foo');
         $this->assertException(['EXCEPTION' => "Exception\nbar"], $e);
     }
@@ -62,7 +62,7 @@ class TestCaseTest extends TestCase
     public function testUserWarningTriggersErrorIfNotExpected()
     {
         $this->expectException(\Exception::class);
-        $this->expectExceptionMessageIsOrContains("\$this->expectUserWarning() must be called before getting the warnings.");
+        $this->expectExceptionMessageMatches('/' . preg_quote("\$this->expectUserWarning() must be called before getting the warnings.", '/') . '/');
         @trigger_error("User Level Error", E_USER_WARNING);
         $this->assertEmpty($this->getUserWarnings());
     }
