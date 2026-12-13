@@ -26,10 +26,10 @@ echo $env->compileString($parts['HAML'], "$file.haml");
 <ul>
 <li>list</li>
 </ul>
-{% filter mthaml_markdown %}## {% line 8 %}{{ header }}
+{% apply mthaml_markdown %}## {% line 8 %}{{ header }}
 
 Foo *c*
 
 * list
-{% endfilter %}
+{% endapply %}
 

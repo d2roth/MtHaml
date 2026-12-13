@@ -35,6 +35,7 @@ class EnvironmentTest extends TestCase
             $this->expectUserWarning();
         }
 
+        $obLevel = ob_get_level();
         try {
             ob_start();
             require $file . '.php';
@@ -44,6 +45,11 @@ class EnvironmentTest extends TestCase
             $this->cleanup($file);
 
             return;
+        } finally {
+            // A fixture can skip the test between ob_start() and ob_get_clean()
+            while (ob_get_level() > $obLevel) {
+                ob_end_clean();
+            }
         }
 
         if( isset($parts['E_USER_WARNING']) ) {

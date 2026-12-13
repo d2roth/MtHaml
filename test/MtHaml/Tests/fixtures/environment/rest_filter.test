@@ -30,7 +30,7 @@ echo $env->compileString($parts['HAML'], "$file.haml");
 <ul><li>list</li>
 </ul>
 
-{% filter mthaml_rest %}{% line 11 %}{{ header }}
+{% apply mthaml_rest %}{% line 11 %}{{ header }}
 =========
 
 What is it?
@@ -38,5 +38,5 @@ What is it?
 This is a **RST** document!
 
 * list
-{% endfilter %}
+{% endapply %}
 

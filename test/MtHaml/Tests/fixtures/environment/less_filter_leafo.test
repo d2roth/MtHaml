@@ -28,8 +28,8 @@ p {
 
 /*]]>*/
 </style>
-{% filter mthaml_less %}p.{% line 10 %}{{ class }} {
+{% apply mthaml_less %}p.{% line 10 %}{{ class }} {
   text-align: left;
 }
-{% endfilter %}
+{% endapply %}
 

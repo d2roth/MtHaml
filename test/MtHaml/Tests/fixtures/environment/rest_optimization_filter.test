@@ -30,8 +30,8 @@ echo $env->compileString($parts['HAML'], "$file.haml");
 <ul><li>list</li>
 </ul>
 
-<a id="title.2"></a><h1>{% line 11 %}{{ header }}</h1>
-<a id="title.2.1"></a><h2>What is it?</h2>
+<a id="title.1"></a><h1>{% line 11 %}{{ header }}</h1>
+<a id="title.1.1"></a><h2>What is it?</h2>
 <p>This is a <strong>RST</strong> document!</p>
 <ul><li>list</li>
 </ul>

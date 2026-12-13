@@ -29,7 +29,7 @@ PHP_MAJOR_VERSION >= 7 && print("skip");
 
 //]]
 </script>
-{% filter mthaml_coffee %}number = {% line 4 %}{{ number }}
+{% apply mthaml_coffee %}number = {% line 4 %}{{ number }}
 square = (x) -> x * x
-{% endfilter %}
+{% endapply %}
 

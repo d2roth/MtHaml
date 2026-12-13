@@ -42,8 +42,8 @@ p span {
 
 /*]]>*/
 </style>
-{% filter mthaml_less %}p.{% line 18 %}{{ class }} {
+{% apply mthaml_less %}p.{% line 18 %}{{ class }} {
   text-align: left;
 }
-{% endfilter %}
+{% endapply %}
 
